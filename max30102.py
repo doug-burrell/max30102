@@ -163,14 +163,6 @@ class MAX30102():
         """
         # Trigger temperature measurement
         self.bus.write_byte_data(self.address, REG_TEMP_CONFIG, 0x01)
-
-        # Wait for DIE_TEMP_RDY interrupt to be set
-        while True:
-            intr2 = self.bus.read_byte_data(self.address, REG_INTR_STATUS_2)
-            if intr2 & 0x02:  # DIE_TEMP_RDY bit
-                break
-            sleep(0.01)  # 10 ms delay between checks
-
         # Read temperature integer and fractional registers
         temp_int = self.bus.read_byte_data(self.address, REG_TEMP_INTR)
         temp_frac = self.bus.read_byte_data(self.address, REG_TEMP_FRAC)
