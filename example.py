@@ -1,12 +1,11 @@
 from max30102 import MAX30102
 import hrcalc
-import threading
 import time
 import numpy as np
 
-LOOP_TIME = 0.01
+SAMPLE_INTERVAL = 0.01
 
-sensor = MAX30102()
+max102 = MAX30102()
 ir_data = []
 red_data = []
 bpms = []
@@ -14,11 +13,11 @@ bpms = []
 
 while True:
     # check if any data is available
-    num_bytes = sensor.get_data_present()
+    num_bytes = max102.get_data_present()
     if num_bytes > 0:
         # grab all the data and stash it into arrays
         while num_bytes > 0:
-            red, ir = sensor.read_fifo()
+            red, ir = max102.read_fifo()
             num_bytes -= 1
             ir_data.append(ir)
             red_data.append(red)
@@ -41,7 +40,9 @@ while True:
                         flag = True
                 else:
                     flag = False
+                    temperature = max102.read_temperature()
+                    print("Temperature: {:.2f}°C".format(temperature), end = " ")
                     print("BPM: {0}, SpO2: {1}".format(bpm, spo2))
 
-    time.sleep(LOOP_TIME)
+    time.sleep(SAMPLE_INTERVAL)
 
