@@ -36,8 +36,11 @@ while True:
                 bpm = np.mean(bpms)
                 if (np.mean(ir_data) < 50000 and np.mean(red_data) < 50000):
                     bpm = 0
-                    print("Finger not detected")
+                    if flag == False:
+                        print("Finger not detected")
+                        flag = True
                 else:
+                    flag = False
                     print("BPM: {0}, SpO2: {1}".format(bpm, spo2))
 
     time.sleep(LOOP_TIME)
