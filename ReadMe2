@@ -1,0 +1,10 @@
+## Info
+This library expands on the max30102 library by doug-burrell for use in my project. 
+The goal is to adapt the code to python3, look into signal processing methods, and creation of a GUI. 
+This project is not intended for profit; it's just a hobby project. 
+
+## max30102
+
+## hrcalc
+
+## heartrate_monitor
