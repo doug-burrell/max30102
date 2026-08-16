@@ -1,5 +1,6 @@
 # -*-coding:utf-8-*-
 
+# this code is being updated for python 3
 # this code is currently for python 2.7
 from __future__ import print_function
 from time import sleep
